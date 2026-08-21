@@ -2,11 +2,10 @@ import gql from "graphql-tag";
 
 export const typeDefs = gql`
   type User {
-    id: ID!
-    name: String!
-    age: Int!
-    email: String!
-  }
+  id: ID!
+  name: String!
+  email: String!
+}
     type BlogPost {
     id: ID!
     title: String!
