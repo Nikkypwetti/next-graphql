@@ -1,36 +1,221 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Next.js + GraphQL User Management App
 
-## Getting Started
+A hands-on full-stack learning project built with **Next.js, Apollo GraphQL and MongoDB/Mongoose**.
 
-First, run the development server:
+The project demonstrates how a Next.js frontend can communicate with a GraphQL API for user management operations.
 
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
-```
+## Project Overview
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+This application explores GraphQL architecture through a user management workflow.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+Users can be:
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+- listed
+- viewed individually
+- created
+- updated
+- deleted through the GraphQL API
 
-## Learn More
+The application combines frontend routes, Apollo Client, an Apollo Server API endpoint and MongoDB persistence.
 
-To learn more about Next.js, take a look at the following resources:
+## Tech Stack
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+- Next.js
+- React
+- TypeScript
+- Apollo Client
+- Apollo Server
+- GraphQL
+- Mongoose
+- MongoDB
+- Tailwind CSS
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+## Architecture
 
-## Deploy on Vercel
+    Browser
+       │
+       ▼
+    Next.js UI
+       │
+       ▼
+    Apollo Client
+       │
+       ▼
+    /api/graphql
+       │
+       ▼
+    Apollo Server
+       │
+       ▼
+    GraphQL Resolvers
+       │
+       ▼
+    Mongoose
+       │
+       ▼
+    MongoDB
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+## GraphQL API
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+The GraphQL endpoint is implemented at:
+
+`/api/graphql`
+
+Apollo Server is integrated directly into the Next.js App Router and handles GraphQL GET and POST requests.
+
+## User Queries
+
+The schema supports retrieving all users:
+
+    query {
+      users {
+        id
+        name
+        email
+      }
+    }
+
+It also supports retrieving a single user:
+
+    query {
+      user(id: "USER_ID") {
+        id
+        name
+        email
+      }
+    }
+
+## User Mutations
+
+### Create User
+
+    mutation {
+      createUser(
+        name: "Example User"
+        email: "example@example.com"
+      ) {
+        id
+        name
+        email
+      }
+    }
+
+### Update User
+
+    mutation {
+      updateUser(
+        id: "USER_ID"
+        name: "Updated User"
+        email: "updated@example.com"
+      ) {
+        id
+        name
+        email
+      }
+    }
+
+### Delete User
+
+    mutation {
+      deleteUser(id: "USER_ID") {
+        id
+        name
+        email
+      }
+    }
+
+## Application Routes
+
+The repository includes routes for:
+
+    /
+    /users
+    /users/[id]
+    /users/create
+    /users/update/[id]
+
+These routes cover the main user management flow.
+
+## Data Layer
+
+Users are stored in MongoDB through a Mongoose model.
+
+The model includes:
+
+- name
+- email
+- automatic created and updated timestamps
+
+The email field is configured as unique and normalized to lowercase.
+
+## Project Structure
+
+    src/
+    ├── app/
+    │   ├── api/
+    │   │   └── graphql/
+    │   └── (LandingPage)/
+    │       └── users/
+    ├── components/
+    │   └── provider/
+    ├── lib/
+    │   ├── apollo-client.ts
+    │   └── connect.ts
+    ├── model/
+    │   └── user.model.ts
+    └── schema/
+        ├── resolver.ts
+        └── typeDefs.tsx
+
+## What I Practiced
+
+This project helped me work with:
+
+- GraphQL schemas
+- queries and mutations
+- Apollo Client
+- Apollo Server
+- resolver functions
+- MongoDB connections
+- Mongoose models
+- dynamic Next.js routes
+- CRUD application flows
+- frontend-to-API data communication
+
+## Project Status
+
+**Learning / portfolio project.**
+
+The repository demonstrates GraphQL and full-stack CRUD concepts rather than representing a production-ready application.
+
+## Run Locally
+
+Install dependencies:
+
+`npm install`
+
+Start the development server:
+
+`npm run dev`
+
+Then open:
+
+`http://localhost:3000`
+
+## Related Work
+
+### Professional Portfolio
+
+Operations, RevOps, CRM, Business Systems and technical projects:
+
+https://nikkytechies-portfolio.vercel.app/
+
+### Cloud & DevOps Engineering Labs
+
+https://github.com/Nikkypwetti/devops-learning-journey
+
+## Connect
+
+- GitHub: https://github.com/Nikkypwetti
+- LinkedIn: https://www.linkedin.com/in/ganiyu-basirat-308ab9403
+- Portfolio: https://nikkytechies-portfolio.vercel.app/
